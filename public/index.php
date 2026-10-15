@@ -1,0 +1,1 @@
+<?php echo "MF Mart project is running. PHP version: " . phpversion(); ?>
