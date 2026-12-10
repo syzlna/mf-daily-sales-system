@@ -1,0 +1,123 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.27 0.02 270);
+  --card: oklch(0.99 0.001 260);
+  --card-foreground: oklch(0.27 0.02 270);
+  --popover: oklch(0.995 0.001 260);
+  --popover-foreground: oklch(0.27 0.02 270);
+  --primary: oklch(0.34 0.16 277);
+  --primary-foreground: oklch(0.99 0.001 260);
+  --secondary: oklch(0.88 0.16 95);
+  --secondary-foreground: oklch(0.3 0.035 90);
+  --muted: oklch(0.95 0.006 260);
+  --muted-foreground: oklch(0.48 0.02 270);
+  --accent: oklch(0.95 0.07 95);
+  --accent-foreground: oklch(0.34 0.1 277);
+  --destructive: oklch(0.55 0.17 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.4 0.16 277);
+  --warning: oklch(0.49 0.1 95);
+  --info: oklch(0.52 0.16 260);
+  --border: oklch(0.9 0.008 260);
+  --input: oklch(0.9 0.008 260);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--info);
+  --chart-4: oklch(0.8 0.15 95);
+  --shadow-light: oklch(1 0 0 / 0.85);
+  --shadow-dark: oklch(0.75 0.01 260 / 0.25);
+  --primary-inset-shadow: oklch(0.22 0.1 277 / 0.5);
+  --neu-raised: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+  --neu-raised-sm: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+  --neu-inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility neu { background: var(--card); box-shadow: var(--neu-raised); border-radius: var(--radius-xl); }
+@utility neu-sm { background: var(--card); box-shadow: var(--neu-raised-sm); }
+@utility neu-inset { background: var(--background); box-shadow: var(--neu-inset); }
+
+@utility neu-btn {
+  background: var(--card);
+  box-shadow: var(--neu-raised-sm);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 150ms, color 150ms;
+  &:hover { color: var(--primary); }
+  &:active { box-shadow: var(--neu-inset); }
+}
+@utility neu-btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--neu-raised-sm);
+  border-radius: var(--radius-lg);
+  transition: filter 150ms, box-shadow 150ms;
+  &:hover { filter: brightness(1.08); }
+  &:active { box-shadow: inset 2px 2px 6px var(--primary-inset-shadow); }
+  &:disabled { opacity: 0.5; }
+}
+@utility neu-input {
+  background: var(--background);
+  box-shadow: var(--neu-inset);
+  border-radius: var(--radius-lg);
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+  outline: none;
+  &:focus { box-shadow: var(--neu-inset), 0 0 0 2px var(--ring); }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
