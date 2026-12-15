@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -46,3 +47,8 @@ dist-ssr
 #Internal project documentation
 /AGENTS.md
 /roadmap.md
+=======
+config/config.php
+*.log
+.vscode/
+>>>>>>> origin/main
